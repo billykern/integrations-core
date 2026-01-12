@@ -1,30 +1,75 @@
 {
   "title": "JMeter Overview",
-  "description": "This dashboard provides an overview of your JMeter test results so you can track how well your applications perform under stress.\n\nConfigure the Datadog plugin for JMeter to start collecting all your test results as logs so you can easily filter and drill down on the results that really matter.\n\n[**Documentation ↗**](https://github.com/DataDog/jmeter-datadog-backend-listener/)",
+  "description": "## JMeter Performance Testing Dashboard\n\nThis dashboard provides comprehensive monitoring for your JMeter load tests. Track request rates, response times, error rates, and JVM memory usage to ensure your applications perform well under stress.\n\n**Statistics Configuration**\nTo match JMeter's calculation algorithms, configure `statisticsCalculationMode` in the plugin settings:\n- `ddsketch` (default): Approximate percentiles using DDSketch (low memory)\n- `aggregate_report`: Exact percentiles matching JMeter's Aggregate Report\n- `dashboard`: Interpolated percentiles matching JMeter's HTML Dashboard\n\nUse the template variables to filter by sampler, test run ID, or assertion name.\n\n**Further reading:**\n- [Datadog JMeter Plugin](https://github.com/DataDog/jmeter-datadog-backend-listener/)\n- [Apache JMeter Documentation](https://jmeter.apache.org/usermanual/)\n- [JMeter Best Practices](https://jmeter.apache.org/usermanual/best-practices.html)\n- [JMeter Getting Started Guide](https://jmeter.apache.org/usermanual/get-started.html)\n- [Datadog Log Management](https://docs.datadoghq.com/logs/)",
   "widgets": [
     {
-      "id": 3779688345422708,
+      "id": 7840626833303248,
       "definition": {
-        "type": "note",
-        "content": "![JMeter icon](/static/images/logos/jmeter_large.svg)\n\nThis dashboard provides an overview of your JMeter test results so you can track how well your applications perform under stress.\n\nConfigure the Datadog plugin for JMeter to start collecting all your test results as logs so you can easily filter and drill down on the results that really matter.\n\n[**Documentation ↗**](https://github.com/DataDog/jmeter-datadog-backend-listener/)",
-        "background_color": "white",
-        "font_size": "16",
-        "text_align": "left",
-        "vertical_align": "top",
-        "show_tick": false,
-        "tick_pos": "50%",
-        "tick_edge": "left",
-        "has_padding": true
+        "title": "",
+        "show_title": true,
+        "type": "group",
+        "layout_type": "ordered",
+        "widgets": [
+          {
+            "id": 2600367850923821,
+            "definition": {
+              "type": "image",
+              "url": "/static/images/logos/jmeter_large.svg",
+              "url_dark_theme": "/static/images/logos/jmeter_reversed_large.svg",
+              "sizing": "contain",
+              "margin": "md",
+              "has_background": true,
+              "has_border": true,
+              "vertical_align": "center",
+              "horizontal_align": "center"
+            },
+            "layout": { "x": 0, "y": 0, "width": 6, "height": 2 }
+          },
+          {
+            "id": 3779688345422708,
+            "definition": {
+              "type": "note",
+              "content": "## JMeter Performance Testing\n\nThis dashboard provides comprehensive monitoring for your JMeter load tests. Track request rates, response times, error rates, and JVM memory usage.\n\n**Statistics Modes:**\n- `ddsketch` (Default): Approximate percentiles\n- `aggregate_report`: Exact percentiles (matches JMeter UI)\n- `dashboard`: Interpolated percentiles (matches HTML Report)\n\nUse template variables to filter by sampler, test run, or assertion.\n\n**Further reading:**\n- [Datadog JMeter Plugin](https://github.com/DataDog/jmeter-datadog-backend-listener/)\n- [Apache JMeter Docs](https://jmeter.apache.org/usermanual/)\n- [JMeter Best Practices](https://jmeter.apache.org/usermanual/best-practices.html)\n- [Getting Started](https://jmeter.apache.org/usermanual/get-started.html)\n- [Datadog Logs](https://docs.datadoghq.com/logs/)\\\n  \n\n**Why do values differ from JMeter?**\nCheck your `statisticsCalculationMode` setting:\n- **ddsketch** (Default): fast and accurate.\n- **aggregate_report**: Matches JMeter's Aggregate Report.\n- **dashboard**: Matches JMeter's HTML Report.",
+              "background_color": "white",
+              "font_size": "14",
+              "text_align": "left",
+              "vertical_align": "top",
+              "show_tick": false,
+              "tick_pos": "50%",
+              "tick_edge": "left",
+              "has_padding": true
+            },
+            "layout": { "x": 0, "y": 2, "width": 6, "height": 5 }
+          }
+        ]
       },
-      "layout": { "x": 0, "y": 0, "width": 4, "height": 6 }
+      "layout": { "x": 0, "y": 0, "width": 6, "height": 8 }
     },
     {
       "id": 917448088447486,
       "definition": {
         "title": "Summary",
+        "background_color": "vivid_pink",
+        "show_title": true,
         "type": "group",
         "layout_type": "ordered",
         "widgets": [
+          {
+            "id": 917448088447487,
+            "definition": {
+              "type": "note",
+              "content": "High-level overview of test execution including total requests, failures, and error rates.",
+              "background_color": "orange",
+              "font_size": "14",
+              "text_align": "center",
+              "vertical_align": "center",
+              "show_tick": false,
+              "tick_pos": "50%",
+              "tick_edge": "left",
+              "has_padding": true
+            },
+            "layout": { "x": 0, "y": 0, "width": 6, "height": 2 }
+          },
           {
             "id": 4721302432311740,
             "definition": {
@@ -38,7 +83,7 @@
                   "response_format": "scalar",
                   "queries": [
                     {
-                      "query": "sum:jmeter.responses_count{$sample_label}.as_count()",
+                      "query": "sum:jmeter.responses_count{$sample_label,$test_run_id,$statistics_mode,$final}.as_count()",
                       "data_source": "metrics",
                       "name": "query1",
                       "aggregator": "sum"
@@ -50,7 +95,7 @@
               "custom_unit": "req",
               "precision": 2
             },
-            "layout": { "x": 0, "y": 0, "width": 3, "height": 2 }
+            "layout": { "x": 0, "y": 2, "width": 2, "height": 2 }
           },
           {
             "id": 7783889698549364,
@@ -65,7 +110,7 @@
                   "response_format": "scalar",
                   "queries": [
                     {
-                      "query": "sum:jmeter.responses_count{result:ko,$sample_label}.as_count()",
+                      "query": "sum:jmeter.responses_count{result:ko,$sample_label,$test_run_id,$statistics_mode,$final}.as_count()",
                       "data_source": "metrics",
                       "name": "query1",
                       "aggregator": "sum"
@@ -77,7 +122,7 @@
               "custom_unit": "req",
               "precision": 2
             },
-            "layout": { "x": 3, "y": 0, "width": 3, "height": 2 }
+            "layout": { "x": 2, "y": 2, "width": 2, "height": 2 }
           },
           {
             "id": 3550428849801200,
@@ -104,13 +149,13 @@
                   "response_format": "scalar",
                   "queries": [
                     {
-                      "query": "sum:jmeter.responses_count{result:ko,$sample_label}.as_count()",
+                      "query": "sum:jmeter.responses_count{result:ko,$sample_label,$test_run_id,$statistics_mode,$final}.as_count()",
                       "data_source": "metrics",
                       "name": "query2",
                       "aggregator": "sum"
                     },
                     {
-                      "query": "sum:jmeter.responses_count{$sample_label}.as_count()",
+                      "query": "sum:jmeter.responses_count{$sample_label,$test_run_id,$statistics_mode,$final}.as_count()",
                       "data_source": "metrics",
                       "name": "query3",
                       "aggregator": "sum"
@@ -122,7 +167,7 @@
               "custom_unit": "%",
               "precision": 0
             },
-            "layout": { "x": 6, "y": 0, "width": 2, "height": 2 }
+            "layout": { "x": 4, "y": 2, "width": 2, "height": 2 }
           },
           {
             "id": 2431746156331004,
@@ -133,16 +178,12 @@
               "type": "toplist",
               "requests": [
                 {
-                  "formulas": [
-                    {
-                      "formula": "query1",
-                      "limit": { "count": 10, "order": "desc" }
-                    }
-                  ],
                   "response_format": "scalar",
                   "queries": [
                     {
-                      "search": { "query": "source:jmeter -status:ok" },
+                      "search": {
+                        "query": "source:jmeter -status:ok $test_run_id $statistics_mode $final"
+                      },
                       "data_source": "logs",
                       "compute": { "aggregation": "count" },
                       "name": "query1",
@@ -155,82 +196,904 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "formulas": [{ "formula": "query1" }],
+                  "sort": {
+                    "count": 10,
+                    "order_by": [
+                      { "type": "formula", "index": 0, "order": "desc" }
+                    ]
+                  }
                 }
               ]
             },
-            "layout": { "x": 0, "y": 2, "width": 8, "height": 3 }
+            "layout": { "x": 0, "y": 4, "width": 6, "height": 2 }
           }
         ]
       },
-      "layout": { "x": 4, "y": 0, "width": 8, "height": 6 }
+      "layout": { "x": 6, "y": 0, "width": 6, "height": 8 }
     },
     {
       "id": 8287596340995706,
       "definition": {
-        "title": "Sampler metrics",
+        "title": "Timing Metrics",
+        "background_color": "vivid_pink",
+        "show_title": true,
         "type": "group",
         "layout_type": "ordered",
         "widgets": [
           {
-            "id": 2435370198375322,
+            "id": 2435370198375310,
             "definition": {
-              "title": "Latency",
+              "type": "note",
+              "content": "# Latency\n\n**Latency** is the time to first byte (TTFB) - from request sent until first response byte received.\n\nMeasures network + initial server processing.",
+              "background_color": "orange",
+              "font_size": "14",
+              "text_align": "left",
+              "vertical_align": "center",
+              "show_tick": true,
+              "tick_pos": "50%",
+              "tick_edge": "right",
+              "has_padding": true
+            },
+            "layout": { "x": 0, "y": 0, "width": 3, "height": 2 }
+          },
+          {
+            "id": 2435370198375301,
+            "definition": {
+              "title": "Latency (Median)",
               "title_size": "16",
               "title_align": "left",
               "show_legend": true,
-              "legend_layout": "horizontal",
-              "legend_columns": ["avg", "min", "max", "value", "sum"],
+              "legend_layout": "auto",
+              "legend_columns": ["avg", "min", "max", "value"],
               "type": "timeseries",
               "requests": [
                 {
-                  "formulas": [{ "formula": "query" }],
+                  "formulas": [
+                    {
+                      "formula": "query",
+                      "alias": "p50",
+                      "number_format": {
+                        "unit": {
+                          "type": "canonical_unit",
+                          "unit_name": "millisecond"
+                        }
+                      }
+                    }
+                  ],
                   "response_format": "timeseries",
-                  "on_right_yaxis": false,
                   "queries": [
                     {
-                      "query": "avg:jmeter.latency.avg{$sample_label} by {sample_label}",
+                      "query": "avg:jmeter.latency.median{$sample_label,$test_run_id,$statistics_mode,$final} by {sample_label}",
                       "data_source": "metrics",
                       "name": "query"
                     }
                   ],
                   "style": {
                     "palette": "cool",
+                    "order_by": "values",
+                    "line_type": "solid",
+                    "line_width": "normal"
+                  },
+                  "display_type": "line"
+                }
+              ],
+              "yaxis": { "include_zero": true }
+            },
+            "layout": { "x": 3, "y": 0, "width": 3, "height": 2 }
+          },
+          {
+            "id": 2435370198375302,
+            "definition": {
+              "title": "Latency (p90)",
+              "title_size": "16",
+              "title_align": "left",
+              "show_legend": true,
+              "legend_layout": "auto",
+              "legend_columns": ["avg", "min", "max", "value"],
+              "type": "timeseries",
+              "requests": [
+                {
+                  "formulas": [
+                    {
+                      "formula": "query",
+                      "alias": "p90",
+                      "number_format": {
+                        "unit": {
+                          "type": "canonical_unit",
+                          "unit_name": "millisecond"
+                        }
+                      }
+                    }
+                  ],
+                  "response_format": "timeseries",
+                  "queries": [
+                    {
+                      "query": "avg:jmeter.latency.p90{$sample_label,$test_run_id,$statistics_mode,$final} by {sample_label}",
+                      "data_source": "metrics",
+                      "name": "query"
+                    }
+                  ],
+                  "style": {
+                    "palette": "cool",
+                    "order_by": "values",
+                    "line_type": "solid",
+                    "line_width": "normal"
+                  },
+                  "display_type": "line"
+                }
+              ],
+              "yaxis": { "include_zero": true }
+            },
+            "layout": { "x": 6, "y": 0, "width": 3, "height": 2 }
+          },
+          {
+            "id": 2435370198375304,
+            "definition": {
+              "title": "Latency (p99)",
+              "title_size": "16",
+              "title_align": "left",
+              "show_legend": true,
+              "legend_layout": "auto",
+              "legend_columns": ["avg", "min", "max", "value"],
+              "type": "timeseries",
+              "requests": [
+                {
+                  "formulas": [
+                    {
+                      "formula": "query",
+                      "alias": "p99",
+                      "number_format": {
+                        "unit": {
+                          "type": "canonical_unit",
+                          "unit_name": "millisecond"
+                        }
+                      }
+                    }
+                  ],
+                  "response_format": "timeseries",
+                  "queries": [
+                    {
+                      "query": "avg:jmeter.latency.p99{$sample_label,$test_run_id,$statistics_mode,$final} by {sample_label}",
+                      "data_source": "metrics",
+                      "name": "query"
+                    }
+                  ],
+                  "style": {
+                    "palette": "cool",
+                    "order_by": "values",
+                    "line_type": "solid",
+                    "line_width": "normal"
+                  },
+                  "display_type": "line"
+                }
+              ],
+              "yaxis": { "include_zero": true }
+            },
+            "layout": { "x": 9, "y": 0, "width": 3, "height": 2 }
+          },
+          {
+            "id": 8326465934092110,
+            "definition": {
+              "type": "note",
+              "content": "# Response Time\n\n**Response time** is total request duration - from request sent to complete response received.\n\nIncludes network, server processing, and body transfer.",
+              "background_color": "orange",
+              "font_size": "14",
+              "text_align": "left",
+              "vertical_align": "center",
+              "show_tick": true,
+              "tick_pos": "50%",
+              "tick_edge": "right",
+              "has_padding": true
+            },
+            "layout": { "x": 0, "y": 2, "width": 3, "height": 2 }
+          },
+          {
+            "id": 8326465934092101,
+            "definition": {
+              "title": "Response Time (Median)",
+              "title_size": "16",
+              "title_align": "left",
+              "show_legend": true,
+              "legend_layout": "auto",
+              "legend_columns": ["avg", "min", "max", "value"],
+              "type": "timeseries",
+              "requests": [
+                {
+                  "formulas": [
+                    {
+                      "formula": "query",
+                      "alias": "p50",
+                      "number_format": {
+                        "unit": {
+                          "type": "canonical_unit",
+                          "unit_name": "millisecond"
+                        }
+                      }
+                    }
+                  ],
+                  "response_format": "timeseries",
+                  "queries": [
+                    {
+                      "query": "avg:jmeter.response_time.median{$sample_label,$test_run_id,$statistics_mode,$final} by {sample_label}",
+                      "data_source": "metrics",
+                      "name": "query"
+                    }
+                  ],
+                  "style": {
+                    "palette": "dog_classic",
+                    "order_by": "values",
+                    "line_type": "solid",
+                    "line_width": "normal"
+                  },
+                  "display_type": "line"
+                }
+              ],
+              "yaxis": { "include_zero": true }
+            },
+            "layout": { "x": 3, "y": 2, "width": 3, "height": 2 }
+          },
+          {
+            "id": 8326465934092102,
+            "definition": {
+              "title": "Response Time (p90)",
+              "title_size": "16",
+              "title_align": "left",
+              "show_legend": true,
+              "legend_layout": "auto",
+              "legend_columns": ["avg", "min", "max", "value"],
+              "type": "timeseries",
+              "requests": [
+                {
+                  "formulas": [
+                    {
+                      "formula": "query",
+                      "alias": "p90",
+                      "number_format": {
+                        "unit": {
+                          "type": "canonical_unit",
+                          "unit_name": "millisecond"
+                        }
+                      }
+                    }
+                  ],
+                  "response_format": "timeseries",
+                  "queries": [
+                    {
+                      "query": "avg:jmeter.response_time.p90{$sample_label,$test_run_id,$statistics_mode,$final} by {sample_label}",
+                      "data_source": "metrics",
+                      "name": "query"
+                    }
+                  ],
+                  "style": {
+                    "palette": "dog_classic",
+                    "order_by": "values",
+                    "line_type": "solid",
+                    "line_width": "normal"
+                  },
+                  "display_type": "line"
+                }
+              ],
+              "yaxis": { "include_zero": true }
+            },
+            "layout": { "x": 6, "y": 2, "width": 3, "height": 2 }
+          },
+          {
+            "id": 8326465934092104,
+            "definition": {
+              "title": "Response Time (p99)",
+              "title_size": "16",
+              "title_align": "left",
+              "show_legend": true,
+              "legend_layout": "auto",
+              "legend_columns": ["avg", "min", "max", "value"],
+              "type": "timeseries",
+              "requests": [
+                {
+                  "formulas": [
+                    {
+                      "formula": "query",
+                      "alias": "p99",
+                      "number_format": {
+                        "unit": {
+                          "type": "canonical_unit",
+                          "unit_name": "millisecond"
+                        }
+                      }
+                    }
+                  ],
+                  "response_format": "timeseries",
+                  "queries": [
+                    {
+                      "query": "avg:jmeter.response_time.p99{$sample_label,$test_run_id,$statistics_mode,$final} by {sample_label}",
+                      "data_source": "metrics",
+                      "name": "query"
+                    }
+                  ],
+                  "style": {
+                    "palette": "dog_classic",
+                    "order_by": "values",
+                    "line_type": "solid",
+                    "line_width": "normal"
+                  },
+                  "display_type": "line"
+                }
+              ],
+              "yaxis": { "include_zero": true }
+            },
+            "layout": { "x": 9, "y": 2, "width": 3, "height": 2 }
+          }
+        ]
+      },
+      "layout": { "x": 0, "y": 8, "width": 12, "height": 5 }
+    },
+    {
+      "id": 1111111111111111,
+      "definition": {
+        "title": "Assertions",
+        "background_color": "vivid_pink",
+        "show_title": true,
+        "type": "group",
+        "layout_type": "ordered",
+        "widgets": [
+          {
+            "id": 1111111111111110,
+            "definition": {
+              "type": "note",
+              "content": "Track JMeter assertion results to validate response content, status codes, and other test conditions. Failed assertions indicate responses that didn't meet expected criteria.",
+              "background_color": "orange",
+              "font_size": "14",
+              "text_align": "center",
+              "vertical_align": "center",
+              "show_tick": false,
+              "tick_pos": "50%",
+              "tick_edge": "left",
+              "has_padding": true
+            },
+            "layout": { "x": 0, "y": 0, "width": 6, "height": 1 }
+          },
+          {
+            "id": 1111111111111112,
+            "definition": {
+              "title": "Passed Assertions",
+              "title_size": "16",
+              "title_align": "left",
+              "show_legend": true,
+              "legend_layout": "auto",
+              "legend_columns": ["avg", "min", "max", "value", "sum"],
+              "type": "timeseries",
+              "requests": [
+                {
+                  "response_format": "timeseries",
+                  "queries": [
+                    {
+                      "data_source": "metrics",
+                      "name": "query1",
+                      "query": "sum:jmeter.assertions.count{$sample_label,$test_run_id,$statistics_mode,$final} by {assertion_name}.as_count()"
+                    },
+                    {
+                      "data_source": "metrics",
+                      "name": "query2",
+                      "query": "sum:jmeter.assertions.failed{$sample_label,$test_run_id,$statistics_mode,$final} by {assertion_name}.as_count()"
+                    }
+                  ],
+                  "formulas": [
+                    {
+                      "alias": "Passed",
+                      "formula": "default_zero(query1) - default_zero(query2)"
+                    }
+                  ],
+                  "style": {
+                    "palette": "green",
+                    "order_by": "values",
+                    "line_type": "solid",
+                    "line_width": "normal"
+                  },
+                  "display_type": "bars"
+                }
+              ]
+            },
+            "layout": { "x": 0, "y": 1, "width": 3, "height": 2 }
+          },
+          {
+            "id": 1111111111111117,
+            "definition": {
+              "title": "Total Assertions",
+              "title_size": "16",
+              "title_align": "left",
+              "show_legend": true,
+              "legend_layout": "auto",
+              "legend_columns": ["avg", "min", "max", "value", "sum"],
+              "type": "timeseries",
+              "requests": [
+                {
+                  "response_format": "timeseries",
+                  "queries": [
+                    {
+                      "data_source": "metrics",
+                      "name": "query1",
+                      "query": "sum:jmeter.assertions.count{$sample_label,$test_run_id,$statistics_mode,$final} by {assertion_name}.as_count()"
+                    }
+                  ],
+                  "formulas": [
+                    { "alias": "Total", "formula": "default_zero(query1)" }
+                  ],
+                  "style": {
+                    "palette": "dog_classic",
+                    "order_by": "values",
+                    "line_type": "solid",
+                    "line_width": "normal"
+                  },
+                  "display_type": "bars"
+                }
+              ]
+            },
+            "layout": { "x": 3, "y": 1, "width": 3, "height": 2 }
+          },
+          {
+            "id": 1111111111111114,
+            "definition": {
+              "title": "Assertion Failure Rate",
+              "title_size": "16",
+              "title_align": "left",
+              "show_legend": true,
+              "legend_layout": "auto",
+              "legend_columns": ["avg", "min", "max", "value", "sum"],
+              "type": "timeseries",
+              "requests": [
+                {
+                  "response_format": "timeseries",
+                  "queries": [
+                    {
+                      "data_source": "metrics",
+                      "name": "query1",
+                      "query": "sum:jmeter.assertions.failed{$sample_label,$test_run_id,$statistics_mode,$final} by {assertion_name}.as_count()"
+                    },
+                    {
+                      "data_source": "metrics",
+                      "name": "query2",
+                      "query": "sum:jmeter.assertions.count{$sample_label,$test_run_id,$statistics_mode,$final} by {assertion_name}.as_count()"
+                    }
+                  ],
+                  "formulas": [
+                    {
+                      "formula": "default_zero(query1) * 100 / default_zero(query2)",
+                      "number_format": {
+                        "unit": {
+                          "type": "canonical_unit",
+                          "unit_name": "percent"
+                        }
+                      }
+                    }
+                  ],
+                  "style": {
+                    "palette": "red",
+                    "order_by": "values",
                     "line_type": "solid",
                     "line_width": "normal"
                   },
                   "display_type": "bars"
                 }
               ],
-              "yaxis": {
-                "scale": "linear",
-                "label": "",
-                "include_zero": true,
-                "min": "auto",
-                "max": "auto"
-              },
-              "markers": []
+              "yaxis": { "include_zero": true, "min": "0", "max": "100" },
+              "markers": [
+                {
+                  "label": " OK ",
+                  "value": "0 < y < 5",
+                  "display_type": "ok dashed"
+                },
+                { "value": "5 < y < 100", "display_type": "warning dashed" }
+              ]
             },
-            "layout": { "x": 0, "y": 0, "width": 4, "height": 3 }
+            "layout": { "x": 0, "y": 3, "width": 3, "height": 2 }
           },
           {
-            "id": 8326465934092174,
+            "id": 1111111111111113,
             "definition": {
-              "title": "Response time",
+              "title": "Failed Assertions",
               "title_size": "16",
               "title_align": "left",
               "show_legend": true,
-              "legend_layout": "horizontal",
+              "legend_layout": "auto",
               "legend_columns": ["avg", "min", "max", "value", "sum"],
               "type": "timeseries",
               "requests": [
                 {
-                  "formulas": [{ "formula": "query" }],
                   "response_format": "timeseries",
-                  "on_right_yaxis": false,
                   "queries": [
                     {
-                      "query": "avg:jmeter.response_time.avg{$sample_label} by {sample_label}",
+                      "data_source": "metrics",
+                      "name": "query1",
+                      "query": "sum:jmeter.assertions.failed{$sample_label,$test_run_id,$statistics_mode,$final} by {assertion_name}.as_count()"
+                    }
+                  ],
+                  "formulas": [
+                    { "alias": "Failed", "formula": "default_zero(query1)" }
+                  ],
+                  "style": {
+                    "palette": "red",
+                    "order_by": "values",
+                    "line_type": "solid",
+                    "line_width": "normal"
+                  },
+                  "display_type": "bars"
+                }
+              ]
+            },
+            "layout": { "x": 3, "y": 3, "width": 3, "height": 2 }
+          },
+          {
+            "id": 1111111111111118,
+            "definition": {
+              "title": "Assertion Results",
+              "title_size": "16",
+              "title_align": "left",
+              "requests": [
+                {
+                  "queries": [
+                    {
+                      "data_source": "metrics",
+                      "name": "query1",
+                      "query": "sum:jmeter.assertions.count{$sample_label,$test_run_id,$statistics_mode,$final} by {assertion_name}.as_count()",
+                      "aggregator": "sum"
+                    },
+                    {
+                      "data_source": "metrics",
+                      "name": "query2",
+                      "query": "sum:jmeter.assertions.failed{$sample_label,$test_run_id,$statistics_mode,$final} by {assertion_name}.as_count()",
+                      "aggregator": "sum"
+                    }
+                  ],
+                  "response_format": "scalar",
+                  "style": { "palette": "datadog16" },
+                  "formulas": [
+                    {
+                      "alias": "Passed",
+                      "formula": "default_zero(query1) - default_zero(query2)"
+                    },
+                    { "alias": "Failed", "formula": "default_zero(query2)" }
+                  ]
+                }
+              ],
+              "type": "sunburst",
+              "hide_total": false,
+              "legend": { "type": "automatic" }
+            },
+            "layout": { "x": 0, "y": 5, "width": 3, "height": 4 }
+          },
+          {
+            "id": 1111111111111116,
+            "definition": {
+              "title": "Top Failing Assertions",
+              "title_size": "16",
+              "title_align": "left",
+              "type": "toplist",
+              "requests": [
+                {
+                  "response_format": "scalar",
+                  "queries": [
+                    {
+                      "query": "sum:jmeter.assertions.failed{$sample_label,$test_run_id,$statistics_mode,$final} by {assertion_name}.as_count()",
+                      "data_source": "metrics",
+                      "name": "query1",
+                      "aggregator": "sum"
+                    }
+                  ],
+                  "formulas": [{ "formula": "query1" }],
+                  "sort": {
+                    "count": 10,
+                    "order_by": [
+                      { "type": "formula", "index": 0, "order": "desc" }
+                    ]
+                  }
+                }
+              ],
+              "style": {
+                "display": { "type": "stacked", "legend": "automatic" },
+                "palette": "dog_classic"
+              }
+            },
+            "layout": { "x": 3, "y": 5, "width": 3, "height": 4 }
+          }
+        ]
+      },
+      "layout": { "x": 0, "y": 0, "width": 6, "height": 10 }
+    },
+    {
+      "id": 6579882437787634,
+      "definition": {
+        "title": "Logs",
+        "background_color": "vivid_pink",
+        "show_title": true,
+        "type": "group",
+        "layout_type": "ordered",
+        "widgets": [
+          {
+            "id": 6579882437787635,
+            "definition": {
+              "type": "note",
+              "content": "Individual test results as logs. Filter by sampler, response code, or status.",
+              "background_color": "orange",
+              "font_size": "14",
+              "text_align": "center",
+              "vertical_align": "center",
+              "show_tick": false,
+              "tick_pos": "50%",
+              "tick_edge": "left",
+              "has_padding": true
+            },
+            "layout": { "x": 0, "y": 0, "width": 6, "height": 1 }
+          },
+          {
+            "id": 6520617461054292,
+            "definition": {
+              "title": "Test results",
+              "title_size": "16",
+              "title_align": "left",
+              "requests": [
+                {
+                  "response_format": "event_list",
+                  "query": {
+                    "data_source": "logs_stream",
+                    "query_string": "source:jmeter $test_run_id $statistics_mode $final",
+                    "indexes": [],
+                    "storage": "hot",
+                    "sort": { "order": "desc", "column": "timestamp" }
+                  },
+                  "columns": [
+                    { "field": "status_line", "width": "auto" },
+                    { "field": "timestamp", "width": "auto" },
+                    { "field": "@sampler.sample_label", "width": "auto" },
+                    { "field": "@sampler.url_details.host", "width": "auto" },
+                    { "field": "@sampler.response_code", "width": "auto" },
+                    { "field": "content", "width": "auto" }
+                  ]
+                }
+              ],
+              "type": "list_stream"
+            },
+            "layout": { "x": 0, "y": 1, "width": 6, "height": 5 }
+          }
+        ]
+      },
+      "layout": { "x": 6, "y": 0, "width": 6, "height": 10 }
+    },
+    {
+      "id": 6441156671677002,
+      "definition": {
+        "title": "Cumulative Results",
+        "background_color": "vivid_pink",
+        "show_title": true,
+        "type": "group",
+        "layout_type": "ordered",
+        "widgets": [
+          {
+            "id": 6441156671677003,
+            "definition": {
+              "type": "note",
+              "content": "Cumulative statistics for the entire test run, similar to JMeter's Aggregate Report listener. Shows sample counts, response times, error rates, and throughput per sampler.",
+              "background_color": "orange",
+              "font_size": "14",
+              "text_align": "left",
+              "vertical_align": "center",
+              "show_tick": false,
+              "tick_pos": "50%",
+              "tick_edge": "left",
+              "has_padding": true
+            },
+            "layout": { "x": 0, "y": 0, "width": 12, "height": 1 }
+          },
+          {
+            "id": 5534261864902969,
+            "definition": {
+              "title": "Cumulative Result Table",
+              "title_size": "16",
+              "title_align": "left",
+              "type": "query_table",
+              "requests": [
+                {
+                  "queries": [
+                    {
+                      "data_source": "metrics",
+                      "name": "query11",
+                      "query": "sum:jmeter.aggregate.responses_count{$test_run_id,$sample_label,$statistics_mode,$final} by {sample_label}",
+                      "aggregator": "last"
+                    },
+                    {
+                      "data_source": "metrics",
+                      "name": "query1",
+                      "query": "avg:jmeter.aggregate.response_time.avg{$test_run_id,$sample_label,$statistics_mode,$final} by {sample_label}",
+                      "aggregator": "last"
+                    },
+                    {
+                      "data_source": "metrics",
+                      "name": "query12",
+                      "query": "avg:jmeter.aggregate.response_time.median{$test_run_id,$sample_label,$statistics_mode,$final} by {sample_label}",
+                      "aggregator": "avg"
+                    },
+                    {
+                      "data_source": "metrics",
+                      "name": "query4",
+                      "query": "avg:jmeter.aggregate.response_time.p90{$test_run_id,$sample_label,$statistics_mode,$final} by {sample_label}",
+                      "aggregator": "last"
+                    },
+                    {
+                      "data_source": "metrics",
+                      "name": "query5",
+                      "query": "avg:jmeter.aggregate.response_time.p95{$test_run_id,$sample_label,$statistics_mode,$final} by {sample_label}",
+                      "aggregator": "last"
+                    },
+                    {
+                      "data_source": "metrics",
+                      "name": "query6",
+                      "query": "avg:jmeter.aggregate.response_time.p99{$test_run_id,$sample_label,$statistics_mode,$final} by {sample_label}",
+                      "aggregator": "last"
+                    },
+                    {
+                      "data_source": "metrics",
+                      "name": "query2",
+                      "query": "min:jmeter.aggregate.response_time.min{$test_run_id,$sample_label,$statistics_mode,$final} by {sample_label}",
+                      "aggregator": "last"
+                    },
+                    {
+                      "data_source": "metrics",
+                      "name": "query3",
+                      "query": "max:jmeter.aggregate.response_time.max{$test_run_id,$sample_label,$statistics_mode,$final} by {sample_label}",
+                      "aggregator": "last"
+                    },
+                    {
+                      "data_source": "metrics",
+                      "name": "query10",
+                      "query": "avg:jmeter.aggregate.responses.error_percent{$test_run_id,$sample_label,$statistics_mode,$final} by {sample_label}",
+                      "aggregator": "last"
+                    },
+                    {
+                      "data_source": "metrics",
+                      "name": "query7",
+                      "query": "avg:jmeter.aggregate.throughput.rps{$test_run_id,$sample_label,$statistics_mode,$final} by {sample_label}",
+                      "aggregator": "last"
+                    },
+                    {
+                      "data_source": "metrics",
+                      "name": "query8",
+                      "query": "avg:jmeter.aggregate.byte_received.rate{$test_run_id,$sample_label,$statistics_mode,$final} by {sample_label}",
+                      "aggregator": "last"
+                    },
+                    {
+                      "data_source": "metrics",
+                      "name": "query9",
+                      "query": "avg:jmeter.aggregate.byte_sent.rate{$test_run_id,$sample_label,$statistics_mode,$final} by {sample_label}",
+                      "aggregator": "last"
+                    }
+                  ],
+                  "response_format": "scalar",
+                  "sort": {
+                    "count": 500,
+                    "order_by": [
+                      { "type": "formula", "index": 0, "order": "desc" }
+                    ]
+                  },
+                  "formulas": [
+                    {
+                      "cell_display_mode": "bar",
+                      "alias": "# Samples",
+                      "formula": "query11"
+                    },
+                    {
+                      "cell_display_mode": "bar",
+                      "alias": "Average",
+                      "formula": "query1"
+                    },
+                    {
+                      "cell_display_mode": "bar",
+                      "alias": "Median",
+                      "formula": "query12"
+                    },
+                    {
+                      "cell_display_mode": "bar",
+                      "alias": "90% Line",
+                      "formula": "query4"
+                    },
+                    {
+                      "cell_display_mode": "bar",
+                      "alias": "95% Line",
+                      "formula": "query5"
+                    },
+                    {
+                      "cell_display_mode": "bar",
+                      "alias": "99% Line",
+                      "formula": "query6"
+                    },
+                    {
+                      "cell_display_mode": "bar",
+                      "alias": "Min",
+                      "formula": "query2"
+                    },
+                    {
+                      "cell_display_mode": "bar",
+                      "alias": "Max",
+                      "formula": "query3"
+                    },
+                    {
+                      "cell_display_mode": "bar",
+                      "alias": "Error %",
+                      "formula": "query10"
+                    },
+                    {
+                      "cell_display_mode": "bar",
+                      "alias": "Throughput",
+                      "formula": "query7"
+                    },
+                    {
+                      "cell_display_mode": "bar",
+                      "alias": "Received Rate",
+                      "formula": "query8"
+                    },
+                    {
+                      "cell_display_mode": "bar",
+                      "alias": "Sent Rate",
+                      "formula": "query9"
+                    }
+                  ]
+                }
+              ],
+              "has_search_bar": "auto"
+            },
+            "layout": { "x": 0, "y": 1, "width": 12, "height": 4 }
+          }
+        ]
+      },
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 12,
+        "height": 6,
+        "is_column_break": true
+      }
+    },
+    {
+      "id": 8287596340995720,
+      "definition": {
+        "title": "Throughput",
+        "background_color": "vivid_pink",
+        "show_title": true,
+        "type": "group",
+        "layout_type": "ordered",
+        "widgets": [
+          {
+            "id": 4535464419409110,
+            "definition": {
+              "type": "note",
+              "content": "# Samples per second\n\nSamples are tracked when **completed**, not when initiated. This means the count reflects finished requests including their full round-trip time.\n\n**OK** = successful responses\n**KO** = failed responses (errors, timeouts, assertion failures)",
+              "background_color": "orange",
+              "font_size": "14",
+              "text_align": "left",
+              "vertical_align": "center",
+              "show_tick": true,
+              "tick_pos": "50%",
+              "tick_edge": "right",
+              "has_padding": true
+            },
+            "layout": { "x": 0, "y": 0, "width": 3, "height": 2 }
+          },
+          {
+            "id": 4535464419409101,
+            "definition": {
+              "title": "Samples/s (Total)",
+              "title_size": "16",
+              "title_align": "left",
+              "show_legend": true,
+              "legend_layout": "auto",
+              "legend_columns": ["avg", "min", "max", "value", "sum"],
+              "type": "timeseries",
+              "requests": [
+                {
+                  "formulas": [{ "alias": "Total", "formula": "query" }],
+                  "response_format": "timeseries",
+                  "queries": [
+                    {
+                      "query": "sum:jmeter.responses_count{$test_run_id,$sample_label,$statistics_mode,$final} by {sample_label}.as_count()",
                       "data_source": "metrics",
                       "name": "query"
                     }
@@ -243,21 +1106,14 @@
                   "display_type": "bars"
                 }
               ],
-              "yaxis": {
-                "scale": "linear",
-                "label": "",
-                "include_zero": true,
-                "min": "auto",
-                "max": "auto"
-              },
-              "markers": []
+              "yaxis": { "include_zero": true }
             },
-            "layout": { "x": 4, "y": 0, "width": 4, "height": 3 }
+            "layout": { "x": 3, "y": 0, "width": 3, "height": 2 }
           },
           {
-            "id": 6235026049239840,
+            "id": 4535464419409102,
             "definition": {
-              "title": "Active simultaneous threads",
+              "title": "Samples/s (OK)",
               "title_size": "16",
               "title_align": "left",
               "show_legend": true,
@@ -266,13 +1122,265 @@
               "type": "timeseries",
               "requests": [
                 {
-                  "formulas": [{ "formula": "default_zero(query)" }],
+                  "formulas": [{ "alias": "OK", "formula": "query" }],
                   "response_format": "timeseries",
                   "queries": [
                     {
-                      "query": "sum:jmeter.active_threads.avg{*}.fill(zero).rollup(avg, 10)",
+                      "query": "sum:jmeter.responses_count{result:ok,$test_run_id,$sample_label,$statistics_mode,$final} by {sample_label}.as_count()",
                       "data_source": "metrics",
                       "name": "query"
+                    }
+                  ],
+                  "style": {
+                    "palette": "green",
+                    "line_type": "solid",
+                    "line_width": "normal"
+                  },
+                  "display_type": "bars"
+                }
+              ],
+              "yaxis": { "include_zero": true }
+            },
+            "layout": { "x": 6, "y": 0, "width": 3, "height": 2 }
+          },
+          {
+            "id": 4535464419409103,
+            "definition": {
+              "title": "Samples/s (KO)",
+              "title_size": "16",
+              "title_align": "left",
+              "show_legend": true,
+              "legend_layout": "auto",
+              "legend_columns": ["avg", "min", "max", "value", "sum"],
+              "type": "timeseries",
+              "requests": [
+                {
+                  "formulas": [
+                    { "alias": "KO", "formula": "default_zero(query)" }
+                  ],
+                  "response_format": "timeseries",
+                  "queries": [
+                    {
+                      "query": "sum:jmeter.responses_count{result:ko,$test_run_id,$sample_label,$statistics_mode,$final} by {sample_label}.as_count()",
+                      "data_source": "metrics",
+                      "name": "query"
+                    }
+                  ],
+                  "style": {
+                    "palette": "red",
+                    "line_type": "solid",
+                    "line_width": "normal"
+                  },
+                  "display_type": "bars"
+                }
+              ],
+              "yaxis": { "include_zero": true }
+            },
+            "layout": { "x": 9, "y": 0, "width": 3, "height": 2 }
+          },
+          {
+            "id": 6235026049239850,
+            "definition": {
+              "type": "note",
+              "content": "# Load & Bandwidth\n\n**Active Threads** = concurrent virtual users executing samplers.\n\n**Bytes** = network bandwidth (sent/received) per sampler.",
+              "background_color": "orange",
+              "font_size": "14",
+              "text_align": "left",
+              "vertical_align": "center",
+              "show_tick": true,
+              "tick_pos": "50%",
+              "tick_edge": "right",
+              "has_padding": true
+            },
+            "layout": { "x": 0, "y": 2, "width": 3, "height": 2 }
+          },
+          {
+            "id": 6235026049239840,
+            "definition": {
+              "title": "Active Threads",
+              "title_size": "16",
+              "title_align": "left",
+              "show_legend": true,
+              "legend_layout": "auto",
+              "legend_columns": ["value"],
+              "type": "timeseries",
+              "requests": [
+                {
+                  "formulas": [
+                    { "formula": "default_zero(query)", "alias": "Threads" }
+                  ],
+                  "response_format": "timeseries",
+                  "queries": [
+                    {
+                      "query": "sum:jmeter.active_threads.avg{$test_run_id,$statistics_mode,$final}.fill(zero).rollup(avg, 10)",
+                      "data_source": "metrics",
+                      "name": "query"
+                    }
+                  ],
+                  "style": {
+                    "palette": "purple",
+                    "line_type": "solid",
+                    "line_width": "normal"
+                  },
+                  "display_type": "line"
+                }
+              ],
+              "yaxis": { "include_zero": true }
+            },
+            "layout": { "x": 3, "y": 2, "width": 3, "height": 2 }
+          },
+          {
+            "id": 6235026049239842,
+            "definition": {
+              "title": "Bytes Sent",
+              "title_size": "16",
+              "title_align": "left",
+              "show_legend": true,
+              "legend_layout": "auto",
+              "legend_columns": ["value"],
+              "type": "timeseries",
+              "requests": [
+                {
+                  "formulas": [
+                    {
+                      "alias": "Sent",
+                      "number_format": {
+                        "unit": {
+                          "type": "canonical_unit",
+                          "unit_name": "byte"
+                        }
+                      },
+                      "formula": "query"
+                    }
+                  ],
+                  "response_format": "timeseries",
+                  "queries": [
+                    {
+                      "query": "sum:jmeter.bytes_sent.avg{$sample_label,$test_run_id,$statistics_mode,$final} by {sample_label}",
+                      "data_source": "metrics",
+                      "name": "query"
+                    }
+                  ],
+                  "style": {
+                    "palette": "warm",
+                    "order_by": "values",
+                    "line_type": "solid",
+                    "line_width": "normal"
+                  },
+                  "display_type": "bars"
+                }
+              ],
+              "yaxis": { "include_zero": true }
+            },
+            "layout": { "x": 6, "y": 2, "width": 3, "height": 2 }
+          },
+          {
+            "id": 6235026049239841,
+            "definition": {
+              "title": "Bytes Received",
+              "title_size": "16",
+              "title_align": "left",
+              "show_legend": true,
+              "legend_layout": "auto",
+              "legend_columns": ["value"],
+              "type": "timeseries",
+              "requests": [
+                {
+                  "formulas": [
+                    {
+                      "alias": "Received",
+                      "number_format": {
+                        "unit": {
+                          "type": "canonical_unit",
+                          "unit_name": "byte"
+                        }
+                      },
+                      "formula": "query"
+                    }
+                  ],
+                  "response_format": "timeseries",
+                  "queries": [
+                    {
+                      "query": "avg:jmeter.bytes_received.avg{$sample_label,$test_run_id,$statistics_mode,$final} by {sample_label}",
+                      "data_source": "metrics",
+                      "name": "query"
+                    }
+                  ],
+                  "style": {
+                    "palette": "cool",
+                    "order_by": "values",
+                    "line_type": "solid",
+                    "line_width": "normal"
+                  },
+                  "display_type": "bars"
+                }
+              ],
+              "yaxis": { "include_zero": true }
+            },
+            "layout": { "x": 9, "y": 2, "width": 3, "height": 2 }
+          }
+        ]
+      },
+      "layout": { "x": 0, "y": 6, "width": 12, "height": 5 }
+    },
+    {
+      "id": 1234567890123456,
+      "definition": {
+        "title": "JVM Memory",
+        "background_color": "vivid_pink",
+        "show_title": true,
+        "type": "group",
+        "layout_type": "ordered",
+        "widgets": [
+          {
+            "id": 1234567890123450,
+            "definition": {
+              "type": "note",
+              "content": "Monitor JMeter JVM memory usage. High heap utilization may indicate memory pressure.",
+              "background_color": "orange",
+              "font_size": "14",
+              "text_align": "center",
+              "vertical_align": "center",
+              "show_tick": false,
+              "tick_pos": "50%",
+              "tick_edge": "left",
+              "has_padding": true
+            },
+            "layout": { "x": 0, "y": 0, "width": 6, "height": 1 }
+          },
+          {
+            "id": 1234567890123457,
+            "definition": {
+              "title": "Heap Memory Usage",
+              "title_size": "16",
+              "title_align": "left",
+              "show_legend": true,
+              "legend_layout": "auto",
+              "legend_columns": ["avg", "min", "max", "value"],
+              "type": "timeseries",
+              "requests": [
+                {
+                  "formulas": [
+                    { "alias": "Used", "formula": "query1" },
+                    { "alias": "Committed", "formula": "query2" },
+                    { "alias": "Max", "formula": "query3" }
+                  ],
+                  "response_format": "timeseries",
+                  "queries": [
+                    {
+                      "query": "avg:jmeter.jvm.memory.heap.used{$test_run_id,$statistics_mode,$final}",
+                      "data_source": "metrics",
+                      "name": "query1"
+                    },
+                    {
+                      "query": "avg:jmeter.jvm.memory.heap.committed{$test_run_id,$statistics_mode,$final}",
+                      "data_source": "metrics",
+                      "name": "query2"
+                    },
+                    {
+                      "query": "avg:jmeter.jvm.memory.heap.max{$test_run_id,$statistics_mode,$final}",
+                      "data_source": "metrics",
+                      "name": "query3"
                     }
                   ],
                   "style": {
@@ -292,55 +1400,148 @@
               },
               "markers": []
             },
-            "layout": { "x": 8, "y": 0, "width": 4, "height": 3 }
-          }
-        ]
-      }
-    },
-    {
-      "id": 6579882437787634,
-      "definition": {
-        "title": "Logs",
-        "type": "group",
-        "layout_type": "ordered",
-        "widgets": [
+            "layout": { "x": 0, "y": 1, "width": 3, "height": 2 }
+          },
           {
-            "id": 6520617461054292,
+            "id": 1234567890123458,
             "definition": {
-              "title": "Test results",
+              "title": "Non-Heap Memory Usage",
               "title_size": "16",
               "title_align": "left",
-              "type": "log_stream",
-              "indexes": [],
-              "query": "source:(jmeter)",
-              "sort": { "column": "time", "order": "desc" },
-              "columns": [
-                "@sampler.sample_label",
-                "@sampler.url_details.host",
-                "@sampler.response_code"
+              "show_legend": true,
+              "legend_layout": "auto",
+              "legend_columns": ["avg", "min", "max", "value"],
+              "type": "timeseries",
+              "requests": [
+                {
+                  "formulas": [
+                    { "alias": "Used", "formula": "query1" },
+                    { "alias": "Committed", "formula": "query2" }
+                  ],
+                  "response_format": "timeseries",
+                  "queries": [
+                    {
+                      "query": "avg:jmeter.jvm.memory.non_heap.used{$test_run_id,$statistics_mode,$final}",
+                      "data_source": "metrics",
+                      "name": "query1"
+                    },
+                    {
+                      "query": "avg:jmeter.jvm.memory.non_heap.committed{$test_run_id,$statistics_mode,$final}",
+                      "data_source": "metrics",
+                      "name": "query2"
+                    }
+                  ],
+                  "style": {
+                    "palette": "warm",
+                    "line_type": "solid",
+                    "line_width": "normal"
+                  },
+                  "display_type": "line"
+                }
               ],
-              "show_date_column": true,
-              "show_message_column": true,
-              "message_display": "inline"
+              "yaxis": {
+                "scale": "linear",
+                "label": "",
+                "include_zero": true,
+                "min": "auto",
+                "max": "auto"
+              },
+              "markers": []
             },
-            "layout": { "x": 0, "y": 0, "width": 12, "height": 7 }
+            "layout": { "x": 3, "y": 1, "width": 3, "height": 2 }
+          },
+          {
+            "id": 1234567890123459,
+            "definition": {
+              "title": "Heap Utilization %",
+              "title_size": "16",
+              "title_align": "left",
+              "show_legend": true,
+              "legend_layout": "auto",
+              "legend_columns": ["avg", "min", "max", "value"],
+              "type": "timeseries",
+              "requests": [
+                {
+                  "formulas": [
+                    { "alias": "Heap %", "formula": "query1 / query2 * 100" }
+                  ],
+                  "response_format": "timeseries",
+                  "queries": [
+                    {
+                      "query": "avg:jmeter.jvm.memory.heap.used{$test_run_id,$statistics_mode,$final}",
+                      "data_source": "metrics",
+                      "name": "query1"
+                    },
+                    {
+                      "query": "avg:jmeter.jvm.memory.heap.max{$test_run_id,$statistics_mode,$final}",
+                      "data_source": "metrics",
+                      "name": "query2"
+                    }
+                  ],
+                  "style": {
+                    "palette": "cool",
+                    "line_type": "solid",
+                    "line_width": "normal"
+                  },
+                  "display_type": "area"
+                }
+              ],
+              "yaxis": {
+                "scale": "linear",
+                "label": "",
+                "include_zero": true,
+                "min": "0",
+                "max": "100"
+              },
+              "markers": [
+                {
+                  "label": "High memory",
+                  "value": "y > 80",
+                  "display_type": "error dashed"
+                }
+              ]
+            },
+            "layout": { "x": 0, "y": 3, "width": 6, "height": 2 }
           }
         ]
       },
-      "layout": {
-        "x": 0,
-        "y": 10,
-        "width": 12,
-        "height": 8,
-        "is_column_break": true
-      }
+      "layout": { "x": 0, "y": 0, "width": 6, "height": 6 }
     }
   ],
   "template_variables": [
-    { "name": "sample_label", "default": "*", "prefix": "sample_label" }
+    {
+      "name": "sample_label",
+      "prefix": "sample_label",
+      "available_values": [],
+      "default": "*"
+    },
+    {
+      "name": "test_run_id",
+      "prefix": "test_run_id",
+      "available_values": [],
+      "default": "*"
+    },
+    {
+      "name": "assertion_name",
+      "prefix": "assertion_name",
+      "available_values": [],
+      "default": "*"
+    },
+    {
+      "name": "statistics_mode",
+      "prefix": "statistics_mode",
+      "available_values": [],
+      "default": "*"
+    },
+    {
+      "name": "final",
+      "prefix": "final",
+      "available_values": [],
+      "default": "*"
+    }
   ],
   "layout_type": "ordered",
-  "is_read_only": false,
   "notify_list": [],
+  "pause_auto_refresh": false,
   "reflow_type": "fixed"
 }
