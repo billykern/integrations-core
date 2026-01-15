@@ -50,7 +50,7 @@ GROUP BY object_id
 INDEX_QUERY = """
 SELECT
     i.name, i.type, i.is_unique, i.is_primary_key, i.is_unique_constraint,
-    i.is_disabled, STRING_AGG(c.name, ',') AS column_names
+    i.is_disabled, STRING_AGG(CAST(c.name AS NVARCHAR(MAX)), ',') AS column_names
 FROM
     sys.indexes i JOIN sys.index_columns ic ON i.object_id = ic.object_id
     AND i.index_id = ic.index_id JOIN sys.columns c ON ic.object_id = c.object_id AND ic.column_id = c.column_id
@@ -92,9 +92,11 @@ FOREIGN_KEY_QUERY = """
 SELECT
     FK.name AS foreign_key_name,
     OBJECT_NAME(FK.parent_object_id) AS referencing_table,
-    STRING_AGG(COL_NAME(FKC.parent_object_id, FKC.parent_column_id),',') AS referencing_column,
+    STRING_AGG(CAST(COL_NAME(FKC.parent_object_id, FKC.parent_column_id) AS NVARCHAR(MAX)),',')
+        AS referencing_column,
     OBJECT_NAME(FK.referenced_object_id) AS referenced_table,
-    STRING_AGG(COL_NAME(FKC.referenced_object_id, FKC.referenced_column_id),',') AS referenced_column,
+    STRING_AGG(CAST(COL_NAME(FKC.referenced_object_id, FKC.referenced_column_id) AS NVARCHAR(MAX)),',')
+        AS referenced_column,
     FK.delete_referential_action_desc AS delete_action,
     FK.update_referential_action_desc AS update_action
 FROM
